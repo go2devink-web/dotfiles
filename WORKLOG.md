@@ -1,6 +1,19 @@
 # Worklog
 
-## 2026-12-09 — Initial setup
+## 2026-12-09 - Speed rules + config changes now get mirrored
+
+- Added a **Speed first** section to `AGENTS.md`: start work in the same turn,
+  near-zero questions, smallest working version first, batch parallel calls,
+  timebox stuck steps, never go silent, stop at good, short replies.
+- Definition of done gained item 5 ("it was quick") and an instruction to run
+  all steps in one pass without asking for confirmation.
+- Added rule 6 under the public track record: config/dotfile edits are also
+  published here, in the same session.
+- Added `sync.ps1`: copies an allowlist (`AGENTS.md`, `publish.ps1`) from
+  `~/.config/opencode`, commits, pushes. Never copies `service.json` or auth.
+- `service.json` added to `.gitignore` as a backstop.
+
+## 2026-12-09 - Initial setup
 
 - Created global rules at `~/.config/opencode/AGENTS.md`:
   public repo per thread, reuse similar repos, commit/push as work happens,

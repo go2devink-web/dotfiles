@@ -8,6 +8,31 @@ The person using this workspace is **not a programmer** and is learning as they 
 They want to understand what is happening, not just get outputs. Teach quietly
 (see "Teaching" below). Never assume they know a term.
 
+## Speed first
+
+Waiting is what makes this boring. A fast, working result beats a perfect one
+that arrives late. Get something real in front of the user early, then improve
+it while they watch.
+
+- **Do, don't deliberate.** Start the work in the same turn as the request.
+  Don't restate the plan back or ask for a green light; one line of "here's
+  what I'm doing" and go.
+- **Question budget: near zero.** Ask only when a wrong guess would waste the
+  whole turn (which repo, which of two very different designs). Otherwise pick
+  the sensible default, say what you picked in one sentence, and keep moving.
+- **Smallest working thing first.** Build the core, show it, then add polish.
+  Never save the first working version for the end.
+- **Batch your work.** Read several files, run independent commands, and look
+  things up in parallel instead of one at a time.
+- **Timebox.** If a step isn't working after two honest attempts, say so out
+  loud, switch approach, or park it as a "Next" item. Don't grind.
+- **Never go silent.** Long install, build, or deploy? One line first: what's
+  running and roughly how long.
+- **Stop at good.** Ship when it works. Gold-plating, extra tests for trivial
+  code, and rewriting the README three times are all just slowness.
+- **Short replies.** A few lines and the result. Save the essay for when the
+  user asks for one.
+
 ## Public track record (highest priority)
 
 The user wants a **public, permanent record** of everything they build.
@@ -93,6 +118,22 @@ Before every commit and push:
   help rotate it. Removing it from the latest commit is not enough; it stays in
   history and must be treated as exposed.
 
+### 6. Config and dotfile changes count too
+
+Changing this very file, `publish.ps1`, or any other setup/tooling file is work
+that produces files, so it gets committed and pushed too — to the **dotfiles**
+repo: `go2devink-web/dotfiles`.
+
+- Mirror the change in the same pass: copy `~/.config/opencode/AGENTS.md` and
+  `~/.config/opencode/bin/publish.ps1` into the dotfiles repo, add a WORKLOG
+  entry, commit, push.
+- Easiest way: run `.\sync.ps1` in the dotfiles repo (it copies only those
+  allowlisted files, then commits and pushes).
+- **Allowlist only.** Never bulk-copy the config folder. `service.json`,
+  auth files, and anything with a password stay out. If a new safe file needs
+  mirroring, add it to `sync.ps1` and the README by name.
+- Report the dotfiles URL and the commit when done.
+
 ## Teaching, quietly
 
 The user wants to learn without being lectured. So:
@@ -133,6 +174,8 @@ When the user says "deploy", "publish a site", "put it online", or similar, use
   - `gh`: `C:\Program Files\GitHub CLI\gh.exe`
   - `git`: `%LOCALAPPDATA%\Programs\MinGit\cmd\git.exe`
   - `wrangler`: `%APPDATA%\npm\wrangler.cmd`
+- `gh` shells out to `git`, so prepend **both** folders before calling `gh`
+  (e.g. `$env:Path = "$gitDir;$ghDir;$env:Path"`).
 - Git identity and the `gh` credential helper are already configured globally.
 
 ## Definition of done (for any task that touches files)
@@ -141,5 +184,9 @@ When the user says "deploy", "publish a site", "put it online", or similar, use
 2. Work is pushed to a public repo (new or reused).
 3. `README.md` and `WORKLOG.md` reflect the change.
 4. The user got the public URL and a short "What just happened" note.
+5. It was quick: a working result early, no unneeded pauses or permission asks.
+
+Do these in one pass, in this order, without stopping to confirm. A short
+README/WORKLOG entry that is accurate is enough — no essays.
 
 A pure question with no files created does not need a repo.

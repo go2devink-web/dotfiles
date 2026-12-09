@@ -24,6 +24,7 @@ rules every thread follows, the publishing helper, and the deploy setup.
 | --- | --- |
 | `AGENTS.md` | Copy of the global rules every thread follows. |
 | `publish.ps1` | Publishes the current folder to a new or existing public repo. |
+| `sync.ps1` | Copies the live config files here, then commits and pushes. |
 | `WORKLOG.md` | Running log of what changed in each session. |
 
 ## How publishing works
@@ -38,6 +39,20 @@ rules every thread follows, the publishing helper, and the deploy setup.
 
 The script initializes git, adds a safe `.gitignore` and `README.md` if missing,
 scans for secrets, commits, creates the public repo if needed, and pushes.
+
+## Config changes get recorded too
+
+Editing the rules, the publishing helper, or any other setup file is work, so it
+lands here in the same session:
+
+```powershell
+.\sync.ps1 -Message "Add speed rules"
+```
+
+`sync.ps1` copies only an **allowlist** of files (`AGENTS.md`, `publish.ps1`)
+from `~/.config/opencode`, then commits and pushes. Bulk-copying that folder is
+never allowed: `service.json` and the auth files hold a password and login
+tokens and stay out of git.
 
 ## Tools installed for this
 
