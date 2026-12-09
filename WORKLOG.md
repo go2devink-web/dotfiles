@@ -1,5 +1,17 @@
 # Worklog
 
+## 2026-12-09 - Fix `sync.ps1` aborting on git stderr
+
+- `sync.ps1` copied the files, then died at `git add -A`: PowerShell's
+  `$ErrorActionPreference = 'Stop'` turns git's harmless "LF will be replaced by
+  CRLF" stderr warning into a terminating `NativeCommandError`, so nothing was
+  ever committed or pushed.
+- Fix: keep `'Stop'` for the copy step, switch to `'Continue'` around the git
+  calls, and merge git output with `2>&1 | Out-Host`. Now copies, commits and
+  pushes in one run.
+- Verified: `AGENTS.md` in this repo now matches the live config, including the
+  speed-first section and rule 6 (config changes are published here).
+
 ## 2026-12-09 - Speed rules + config changes now get mirrored
 
 - Added a **Speed first** section to `AGENTS.md`: start work in the same turn,

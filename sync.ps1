@@ -34,16 +34,25 @@ foreach ($src in $files.Keys) {
 
 Push-Location $repo
 try {
-    git add -A
-    $staged = git diff --cached --name-only
+    # git writes harmless warnings (e.g. LF -> CRLF) to stderr. With
+    # ErrorActionPreference = 'Stop', PowerShell turns those into terminating
+    # errors, which killed this script before it could commit. Keep git output
+    # non-terminating here.
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+
+    git add -A 2>&1 | Out-Host
+    $staged = git diff --cached --name-only 2>&1
     if (-not $staged) {
         Write-Host 'Nothing changed - nothing to push.'
         return
     }
-    git commit -m $Message | Out-Host
-    git push origin HEAD | Out-Host
-    $url = git remote get-url origin
+    git commit -m $Message 2>&1 | Out-Host
+    git push origin HEAD 2>&1 | Out-Host
+    $url = git remote get-url origin 2>&1
     Write-Host "pushed  $url"
+
+    $ErrorActionPreference = $previous
 }
 finally {
     Pop-Location
