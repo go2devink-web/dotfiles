@@ -75,6 +75,9 @@ function Test-SensitiveTree([string]$root, [string[]]$files) {
 $git = Resolve-Tool 'git' (Join-Path $env:LOCALAPPDATA 'Programs\MinGit\cmd\git.exe')
 $gh  = Resolve-Tool 'gh'  'C:\Program Files\GitHub CLI\gh.exe'
 
+# gh shells out to git; both must be on PATH for repo detection.
+$env:Path = "$(Split-Path $git);$(Split-Path $gh);$env:Path"
+
 if (-not (Test-Path $Path)) { throw "Folder not found: $Path" }
 Push-Location $Path
 try {
