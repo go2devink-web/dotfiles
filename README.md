@@ -1,7 +1,7 @@
-# Global Agents Setup
+# Dotfiles
 
-This repo is the public record of setting up a **global `AGENTS.md`** plus the
-tooling that keeps every piece of work public, committed, and deployable.
+Public record of the **agent and tooling setup** on this machine: the global
+rules every thread follows, the publishing helper, and the deploy setup.
 
 ## What this gives you
 

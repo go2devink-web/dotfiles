@@ -11,5 +11,7 @@
 - Added `publish.ps1` with a content-based secret scanner.
 - Installed Wrangler 4.172.1 and completed Cloudflare OAuth login.
 - Added deployment rules: Cloudflare Pages for static sites, Workers for APIs.
+- Published this repo at https://github.com/go2devink-web/dotfiles.
+- Fixed `publish.ps1`: prepend the git/gh folders to PATH so `gh` can detect the repo.
 
 Next: use the setup on a real thread and confirm the first project repo.
