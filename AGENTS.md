@@ -167,6 +167,8 @@ When the user says "deploy", "publish a site", "put it online", or similar, use
 
 ## Tools
 
+- **Never launch desktop apps** (Roblox Studio, editors, browsers, games) unless the user
+  asks for it in that same message. Hand over the file and the steps instead; they open it.
 - GitHub CLI (`gh`) is already authenticated as the user. Use it; never ask for a token.
 - Use `gh` for repos, pushes, releases, issues, and PRs.
 - New shells may not inherit the updated PATH, so if a tool is missing, call it

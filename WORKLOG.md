@@ -40,3 +40,10 @@
 - Fixed `publish.ps1`: prepend the git/gh folders to PATH so `gh` can detect the repo.
 
 Next: use the setup on a real thread and confirm the first project repo.
+
+## 2026-12-11 - never launch desktop apps
+
+- Opened Roblox Studio for the user to playtest; they said don't do that.
+- New rule under Tools: never launch desktop apps (Studio, editors, browsers, games) unless the
+  user asks for it in that same message. Hand over the file and steps instead.
+
